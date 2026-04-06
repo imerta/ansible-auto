@@ -1,0 +1,28 @@
+---
+- name: создание пользователя ansible_admin
+  user:
+    name: ansible_admin
+    groups: root
+    shell: /bin/bash
+
+- name: добавление ssh key для ansible_admin
+  authorized_key:
+    user: ansible_admin
+    key: "публичный_ключ"
+
+- name: добавление файла sudoers для ansible_admin
+  copy:
+    src: sudoer_ansible_admin
+    dest: /etc/sudoers.d/ansible_admin
+    owner: root
+    group: root
+    mode: 0440
+
+- name: формируем sshd_config для шаблона
+  template:
+    src: "{{ ssh_template_file }}"
+    dest: /etc/ssh/sshd_config
+    owner: root
+    group: root
+    mode: 0644
+  notify: restart_sshd

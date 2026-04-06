@@ -1,0 +1,4 @@
+---
+ansible_user: admin
+ssh_users: "admin ansible_admin"
+ssh_template_file: sshd_config_ubuntu.j2

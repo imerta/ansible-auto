@@ -1,0 +1,5 @@
+---
+- name: установка postgresql
+  package:
+    name: "{{ db_package }}"
+    state: latest

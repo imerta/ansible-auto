@@ -1,0 +1,5 @@
+---
+ansible_user: admin
+db_package: postgresql
+ssh_users: "admin ansible_admin"
+ssh_template_file: sshd_config_ubuntu.j2

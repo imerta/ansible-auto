@@ -1,0 +1,21 @@
+---
+- name: установка nginx и php
+  package:
+    name:
+      - "{{ web_package }}"
+      - "{{ php_package }}"
+    state: latest
+
+- name: старт и автозапуск systemd для nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: копируем html для site
+  copy:
+    src: default_site.html
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: 0644

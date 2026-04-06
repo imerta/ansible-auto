@@ -1,0 +1,5 @@
+---
+- name: установка samba
+  package:
+    name: samba
+    state: latest
